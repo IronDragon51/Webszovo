@@ -126,10 +126,16 @@
 </script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="styles.css">
+    <script>
+    /* Hide reveal elements before the first paint so they don't flash and re-animate.
+       If main.js never starts, show everything after 4 s. */
+    document.documentElement.classList.add('anim');
+    setTimeout(function () { if (!window.wsReady) document.documentElement.classList.remove('anim'); }, 4000);
+    </script>
 </head>
 <body>
 <div data-ref="setRoot" style="--ac: #9CC8FF; background: #050505; color: #F4F4F1; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; overflow-x: clip">
-<nav class="snav" aria-label="Szekciók"><a href="#top"><i></i><span>Kezdés</span></a><a href="#services"><i></i><span>Szolgáltatások</span></a><a href="#process"><i></i><span>Folyamat</span></a><a href="#prices"><i></i><span>Árak</span></a><a href="#gyik"><i></i><span>GYIK</span></a><a href="#contact"><i></i><span>Kapcsolat</span></a></nav>
+<nav class="snav" aria-label="Szekciók"><a href="#top"><i></i><span>Kezdés</span></a><a href="#services"><i></i><span>Szolgáltatások</span></a><a href="#process"><i></i><span>Folyamat</span></a><a href="#prices"><i></i><span>Árak</span></a><a href="#contact"><i></i><span>Kapcsolat</span></a><a href="#gyik"><i></i><span>GYIK</span></a></nav>
 
 
 <header style="position: sticky; top: 16px; z-index: 20; height: 0; display: flex; justify-content: center; padding: 0 16px">
@@ -334,38 +340,6 @@
 </section>
 </div>
 
-<div class="band" style="background: #050505; z-index: 5; box-shadow: 0 -1px 0 rgba(255,255,255,0.1)">
-<section id="gyik" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 120px; display: flex; flex-direction: column; gap: 48px">
-<div class="rv" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #A8A8A3">GYIK</span>
-<h2 style="margin: 0; font-family: 'Instrument Serif', 'Times New Roman', serif; font-weight: 400; font-size: clamp(40px, 6vw, 84px); line-height: 1.07; letter-spacing: -0.005em">Gyakori <em style="color: #9CC8FF">kérdések.</em></h2>
-</div>
-<p style="margin: 0; max-width: 360px; color: #C9C9C4">Röviden arról, amit a legtöbben kérdeznek, mielőtt mintát kérnek.</p>
-</div>
-<div class="rv">
-<details class="faq row"><summary><span class="fq-n">01</span><h3>Mennyibe kerül?</h3><span class="fq-x" aria-hidden="true"></span></summary><p>Az Alap weboldal 120.000 Ft, az Üzleti 249.000 Ft, a Helyi növekedés 390.000 Ft. A gondozás havi 5.000 Ft-tól indul. Nincs ÁFA: a feltüntetett ár a végső ár.</p></details>
-<details class="faq row"><summary><span class="fq-n">02</span><h3>Mi kell tőled?</h3><span class="fq-x" aria-hidden="true"></span></summary><p>Csak néhány alapadat: milyen szolgáltatásokat nyújtasz, néhány fotó a munkáidról vagy az üzletedről, és a logód, ha van. Minden mást mi állítunk be.</p></details>
-<details class="faq row"><summary><span class="fq-n">03</span><h3>Kié lesz a domain?</h3><span class="fq-x" aria-hidden="true"></span></summary><p>A tiéd. A domaint a te nevedre regisztráljuk.</p></details>
-<details class="faq row"><summary><span class="fq-n">04</span><h3>Mi van, ha nem tetszik a minta?</h3><span class="fq-x" aria-hidden="true"></span></summary><p>Akkor nem fizetsz semmit. A minta ingyenes, és nem jár semmilyen kötelezettséggel.</p></details>
-<details class="faq row"><summary><span class="fq-n">05</span><h3>Tudok később változtatni?</h3><span class="fq-x" aria-hidden="true"></span></summary><p>Igen. A Gondozás Alap díjában havonta 1, a Gondozás Pluszban havonta 3 kisebb módosítás benne van, például szöveg, ár vagy kép cseréje. Ehhez elég egy telefon vagy egy e-mail.</p></details>
-<details class="faq row"><summary><span class="fq-n">06</span><h3>Mennyi idő alatt készül el a weboldal?</h3><span class="fq-x" aria-hidden="true"></span></summary><p>A mintaoldal 48 órán belül elkészül. Az éles weboldal az anyagok beérkezése után 5 munkanapon belül elérhető a saját domaineden.</p></details>
-<details class="faq row"><summary><span class="fq-n">07</span><h3>Kell hozzá technikai tudás?</h3><span class="fq-x" aria-hidden="true"></span></summary><p>Nem. Mindent mi intézünk. Ha változtatni szeretnél, egy telefonhívás elég.</p></details>
-<div style="border-top: 1px solid rgba(255,255,255,0.22)"></div>
-</div>
-</section>
-<section id="rolunk" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 160px !important">
-<div class="rv" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; border-top: 1px solid rgba(255,255,255,0.22); padding: 44px 24px 0">
-<div style="flex: 0 0 160px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #A8A8A3; padding-top: 10px">RÓLUNK</div>
-<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; font-family: 'Instrument Serif', 'Times New Roman', serif; font-size: clamp(26px, 3vw, 40px); line-height: 1.2">A webszövőt 2026-ban indítottuk, hogy a kis cégek és vállalkozók is gyorsan, átlátható áron jussanak <em style="color: #9CC8FF">modern weboldalhoz.</em></p>
-<p style="margin: 0; max-width: 560px; font-size: 18px; color: #C9C9C4">Programtervező informatikus háttérrel dolgozunk, és minden oldalt egyedileg készítünk.</p>
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A8A8A3">Hívj minket: <a href="tel:+36209411055" style="text-decoration: none; color: #F4F4F1">+36 20 941 1055</a></p>
-</div>
-</div>
-</section>
-</div>
-
 <section id="contact" class="band b-end" data-f="1" data-on-pointermove="fmove" data-on-pointerleave="fleave" style="position: relative; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.12)">
 <canvas class="fx" data-mode="morph" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"></canvas>
 <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px">
@@ -395,6 +369,38 @@
 </form>
 </div>
 </section>
+
+<div class="band" style="background: #0D1117; z-index: 6; box-shadow: 0 -1px 0 rgba(255,255,255,0.1)">
+<section id="gyik" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 120px; display: flex; flex-direction: column; gap: 48px">
+<div class="rv" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #A8A8A3">GYIK</span>
+<h2 style="margin: 0; font-family: 'Instrument Serif', 'Times New Roman', serif; font-weight: 400; font-size: clamp(40px, 6vw, 84px); line-height: 1.07; letter-spacing: -0.005em">Gyakori <em style="color: #9CC8FF">kérdések.</em></h2>
+</div>
+<p style="margin: 0; max-width: 360px; color: #C9C9C4">Röviden arról, amit a legtöbben kérdeznek, mielőtt mintát kérnek.</p>
+</div>
+<div class="rv">
+<details class="faq row"><summary><span class="fq-n">01</span><h3>Mennyibe kerül?</h3><span class="fq-x" aria-hidden="true"></span></summary><p>Az Alap weboldal 120.000 Ft, az Üzleti 249.000 Ft, a Helyi növekedés 390.000 Ft. A gondozás havi 5.000 Ft-tól indul. Nincs ÁFA: a feltüntetett ár a végső ár.</p></details>
+<details class="faq row"><summary><span class="fq-n">02</span><h3>Mi kell tőled?</h3><span class="fq-x" aria-hidden="true"></span></summary><p>Csak néhány alapadat: milyen szolgáltatásokat nyújtasz, néhány fotó a munkáidról vagy az üzletedről, és a logód, ha van. Minden mást mi állítunk be.</p></details>
+<details class="faq row"><summary><span class="fq-n">03</span><h3>Kié lesz a domain?</h3><span class="fq-x" aria-hidden="true"></span></summary><p>A tiéd. A domaint a te nevedre regisztráljuk.</p></details>
+<details class="faq row"><summary><span class="fq-n">04</span><h3>Mi van, ha nem tetszik a minta?</h3><span class="fq-x" aria-hidden="true"></span></summary><p>Akkor nem fizetsz semmit. A minta ingyenes, és nem jár semmilyen kötelezettséggel.</p></details>
+<details class="faq row"><summary><span class="fq-n">05</span><h3>Tudok később változtatni?</h3><span class="fq-x" aria-hidden="true"></span></summary><p>Igen. A Gondozás Alap díjában havonta 1, a Gondozás Pluszban havonta 3 kisebb módosítás benne van, például szöveg, ár vagy kép cseréje. Ehhez elég egy telefon vagy egy e-mail.</p></details>
+<details class="faq row"><summary><span class="fq-n">06</span><h3>Mennyi idő alatt készül el a weboldal?</h3><span class="fq-x" aria-hidden="true"></span></summary><p>A mintaoldal 48 órán belül elkészül. Az éles weboldal az anyagok beérkezése után 5 munkanapon belül elérhető a saját domaineden.</p></details>
+<details class="faq row"><summary><span class="fq-n">07</span><h3>Kell hozzá technikai tudás?</h3><span class="fq-x" aria-hidden="true"></span></summary><p>Nem. Mindent mi intézünk. Ha változtatni szeretnél, egy telefonhívás elég.</p></details>
+<div style="border-top: 1px solid rgba(255,255,255,0.22)"></div>
+</div>
+</section>
+<section id="rolunk" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 160px !important">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; border-top: 1px solid rgba(255,255,255,0.22); padding: 44px 24px 0">
+<div style="flex: 0 0 160px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #A8A8A3; padding-top: 10px">RÓLUNK</div>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-family: 'Instrument Serif', 'Times New Roman', serif; font-size: clamp(26px, 3vw, 40px); line-height: 1.2">A webszövőt 2024-ban indítottuk, hogy a kis cégek és vállalkozók is gyorsan, átlátható áron jussanak <em style="color: #9CC8FF">modern weboldalhoz.</em></p>
+<p style="margin: 0; max-width: 560px; font-size: 18px; color: #C9C9C4">Programtervező informatikus háttérrel dolgozunk, és minden oldalt egyedileg készítünk.</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A8A8A3">Hívj minket: <a href="tel:+36209411055" style="text-decoration: none; color: #F4F4F1">+36 20 941 1055</a></p>
+</div>
+</div>
+</section>
+</div>
 
 <footer style="border-top: 1px solid rgba(255,255,255,0.12)">
 <div style="max-width: 1200px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #A8A8A3">

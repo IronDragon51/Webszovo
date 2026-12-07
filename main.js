@@ -144,6 +144,7 @@ ctx.globalAlpha = 1;
 }
 componentDidMount() {
 var self = this, root = this._root; if (!root) return;
+window.wsReady = true;
 var reduce = this._reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 this._t0 = performance.now();
 var els = root.querySelectorAll('.rv');
@@ -164,7 +165,7 @@ for (var c = 0; c < cvs.length; c++) { var f = { cv: cvs[c], mode: cvs[c].getAtt
 this._cards = this._hx ? this._hx.querySelectorAll('.hc') : null;
 var sws = this._st ? this._st.querySelectorAll('.sw') : [];
 this._ly = window.scrollY;
-var secIds = ['top', 'services', 'process', 'prices', 'gyik', 'contact'], secs = [], dots = root.querySelectorAll('.snav a');
+var secIds = ['top', 'services', 'process', 'prices', 'contact', 'gyik'], secs = [], dots = root.querySelectorAll('.snav a');
 for (var si = 0; si < secIds.length; si++) { var se = root.querySelector('#' + secIds[si]); if (se) secs.push(se); }
 this._onSec = function () {
 var cur = 0, lim = window.innerHeight * 0.45;
