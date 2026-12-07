@@ -14,7 +14,7 @@ state = { sel: 8, sent: false, year: false };
 h() {
 if (this._h) return this._h;
 var self = this;
-this._P = [["Kovász Pékség", "Koncept · Pékség"], ["Autószaki", "Élő ügyféloldal · Autószerviz"], ["Mosoly Fogászat", "Koncept · Fogorvosi rendelő"], ["Tincs Szalon", "Koncept · Fodrászszalon"], ["Fagyiliget", "Mintaoldal · Fagyizó"], ["Volt-Tech", "Koncept · Villanyszerelő"], ["Lendület", "Koncept · Edzőterem"], ["Kőkert Étterem", "Mintaoldal · Étterem"], ["Csepp Vízszerelés", "Koncept · Vízszerelő"], ["A te vállalkozásod", "Ingyenes minta 48 órán belül"]];
+this._P = [["Kovász Pékség", "Koncept · Pékség"], ["Autószaki", "Élő ügyféloldal · Autószerviz"], ["Dr. Németh Fogászat", "Mintaoldal · Fogorvosi rendelő"], ["FERRO Borbélyszalon", "Mintaoldal · Borbély"], ["Fagyiliget", "Mintaoldal · Fagyizó"], ["Kovács Villamosság", "Mintaoldal · Villanyszerelő"], ["Lendület", "Koncept · Edzőterem"], ["Kőkert Étterem", "Mintaoldal · Étterem"], ["Csepp Vízszerelés", "Koncept · Vízszerelő"], ["A te vállalkozásod", "Ingyenes minta 48 órán belül"]];
 this._ry = 0; this._v = 0.12; this._drag = false; this._tgt = null; this._hold = 0; this._fields = [];
 this._h = {
 setRoot: function (el) { if (el) self._root = el; },

@@ -149,23 +149,42 @@ html{scroll-behavior:auto}
 }
 /* GYIK (átvéve a régi oldalról, a .row stílusára építve) */
 .faq{border-top:1px solid rgba(255,255,255,0.22);padding:0 24px}
-.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:32px;padding:30px 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:32px;padding:22px 0}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary:focus-visible{outline:2px solid var(--ac);outline-offset:4px;border-radius:6px}
-.fq-n{flex:0 0 64px;font-family:'JetBrains Mono',monospace;font-size:13px;opacity:.7;transition:color .4s,opacity .4s}
-.faq:hover .fq-n,.faq[open] .fq-n{color:var(--ac);opacity:1}
-.faq h3{flex:1;margin:0;font-family:'Instrument Serif','Times New Roman',serif;font-weight:400;font-size:clamp(26px,3vw,40px);line-height:1.15}
+.faq h3{flex:1;margin:0;font-family:'Instrument Serif','Times New Roman',serif;font-weight:400;font-size:clamp(24px,2.4vw,32px);line-height:1.15}
 .fq-x{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,0.3);transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .4s}
 .fq-x::before,.fq-x::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;margin:-.75px 0 0 -7px;background:currentColor}
 .fq-x::after{transform:rotate(90deg)}
 .faq[open] .fq-x{transform:rotate(45deg);border-color:var(--ac)}
-.faq p{margin:0;padding:0 68px 32px 96px;max-width:720px;font-size:18px;color:#C9C9C4}
-@media (max-width:640px){.faq{padding:0 4px}.faq summary{gap:16px}.fq-n{flex-basis:28px}.faq p{padding:0 0 28px 44px}}
+.faq p{margin:0;padding:0 68px 28px 0;max-width:720px;font-size:17px;color:#C9C9C4}
+@media (max-width:640px){.faq{padding:0 4px}.faq summary{gap:16px}.faq p{padding:0 0 24px 0}}
 /* Adatkezelési hozzájárulás az űrlapon */
 .cb{display:flex;align-items:flex-start;gap:12px;font-size:14px;line-height:1.5;color:#C9C9C4;cursor:pointer}
 .cb input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#9CC8FF;cursor:pointer}
 .cb input:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){.fq-x,.fq-n{transition:none}}
+@media (prefers-reduced-motion:reduce){.fq-x{transition:none}}
+/* Services: two cards side by side */
+.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.svc{box-sizing:border-box;display:flex;flex-direction:column;gap:16px;padding:34px;border-radius:28px;background:rgba(255,255,255,0.55);border:1px solid rgba(11,18,32,0.12)}
+.svc h3{margin:0;font-family:'Instrument Serif','Times New Roman',serif;font-weight:400;font-size:clamp(32px,3.2vw,46px);line-height:1.07;letter-spacing:-.005em}
+.svc p{margin:0;max-width:460px;font-size:17px;line-height:1.55;opacity:.78}
+.chips{list-style:none;margin:auto 0 0;padding:4px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{font-size:14px;font-weight:500;padding:7px 14px;border-radius:999px;border:1px solid rgba(11,18,32,0.2);transition:border-color .4s,background .4s}
+.svc:hover .chips li{border-color:var(--ac)}
+.svc{transition:border-color .45s,background .45s}
+.svc:hover{border-color:rgba(36,88,198,0.45);background:rgba(255,255,255,0.8)}
+.svc{position:relative;padding:30px 34px 28px;gap:14px}
+.svc-n{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:#8A8F99}
+.svc h3 em{color:var(--ac)}
+.chips li{white-space:nowrap;font-size:13px;padding:6px 12px}
+.svc-go{align-self:flex-end;display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;font-weight:600;color:var(--ac);text-decoration:none}
+.svc-go svg{transition:transform .35s}
+.svc:hover .svc-go svg{transform:translateX(4px)}
+.svc-go::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.svc-go:focus-visible{outline:none}
+.svc:has(.svc-go:focus-visible){outline:2px solid var(--ac);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.svc-go svg{transition:none}}
 /* About block sits under the FAQ in the same band: no band top padding */
 .band>section#rolunk{padding-top:0 !important}
 /* "Részletek" toggle: only used on phones */
@@ -181,10 +200,14 @@ html{scroll-behavior:auto}
 .band>section{padding-top:64px !important}
 #services{padding-left:20px !important;padding-right:20px !important;padding-bottom:56px !important}
 #services>div:first-child{padding:0 0 12px !important}
-#services article{padding:24px 0 !important;gap:12px 16px !important}
-#services article>div:first-child{flex:0 0 auto !important;padding-top:6px !important}
-#services article h3{font-size:32px !important}
-#services article p{font-size:16px !important}
+.svc-grid{grid-template-columns:1fr;gap:12px}
+.svc{padding:18px 18px 16px;gap:10px;border-radius:22px}
+.chips li{white-space:normal}
+.svc-go{font-size:13px;margin-top:2px}
+.svc h3{font-size:30px}
+.svc p{font-size:16px}
+.chips{gap:6px}
+.chips li{font-size:12px;padding:5px 10px}
 #process{padding-left:20px !important;padding-right:20px !important;padding-bottom:56px !important;gap:24px !important}
 #process h2,#prices h2,#gyik h2{font-size:36px !important}
 #prices{padding:64px 0 56px !important}
