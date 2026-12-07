@@ -15,10 +15,13 @@
 4. Gondozás havi díjért.
 
 ## Árak (nincs ÁFA – a feltüntetett ár a végső ár)
-- Egyoldalas weboldal: 120 000 Ft
-- Többoldalas weboldal (legfeljebb 5 oldal, kapcsolati űrlappal): 220 000 Ft
-- Gondozás: 5 000 Ft/hó vagy 50 000 Ft/év
-- Extra oldal: +20 000 Ft. Google Cégprofil beállítás: 25 000 Ft.
+- Alap: 120 000 Ft – 1 hosszú oldal, mobilbarát, alap helyi SEO, domain beállítás
+- Üzleti: 249 000 Ft – legfeljebb 5 oldal, Google Cégprofil beállítással, kapcsolati űrlappal, helyi SEO-val
+- Helyi növekedés: 390 000 Ft – legfeljebb 10 oldal, 3 szolgáltatás + terület oldal, Google Cégprofil és 10 optimalizált fotó, értékelésgyűjtő csomag
+- Meglévő oldal megújítása: ugyanennyi, átirányításokkal a Google-helyezés megtartásáért
+- Extra oldal: +20 000 Ft. 2 javítási kör minden csomagban.
+- Gondozás Alap: 5 000 Ft/hó vagy 50 000 Ft/év – tárhely, domain megújítás, biztonsági frissítések, felügyelet, havonta 1 kisebb módosítás
+- Gondozás Plusz: 12 000 Ft/hó vagy 120 000 Ft/év – havonta 3 módosítás, 2 Google Cégprofil-bejegyzés, negyedéves helyezési jelentés
 - Fizetés: 50% előleg, 50% élesítéskor. A mintaoldal ingyenes.
 
 ## Hol dolgozunk

@@ -1,335 +1,268 @@
-/* ════════════════════════════════════════════
-   WEBSZÖVŐ — main.js
-   ──────────────────────
-   • Mobile nav toggle
-   • Nav scroll shadow
-   • FAQ accordion
-   • Scroll fade-up animations
-   • Contact form
-   • Calendly trigger
-   • Hero weaver idle animation (post-assembly)
-═══════════════════════════════════════════════ */
+/* Small runtime: replaces the design-canvas runtime. */
+class DCLogic {
+  constructor(props) { this.props = props || {}; }
+  setState(patch) { this.state = Object.assign({}, this.state, patch); this._render(); }
+  _render() {
+    var v = this.renderVals();
+    document.querySelectorAll('[data-text]').forEach(function (el) { var t = v[el.getAttribute('data-text')]; el.textContent = t == null ? '' : t; });
+    document.querySelectorAll('[data-attr-pressed]').forEach(function (el) { el.setAttribute('aria-pressed', v[el.getAttribute('data-attr-pressed')]); });
+  }
+}
 
-(function () {
-    'use strict';
+class Component extends DCLogic {
+state = { sel: 3, sent: false, year: false };
+h() {
+if (this._h) return this._h;
+var self = this;
+this._P = [["Kovász Pékség", "Koncept · Pékség"], ["Autószaki", "Élő ügyféloldal · Autószerviz"], ["Mosoly Fogászat", "Koncept · Fogorvosi rendelő"], ["Tincs Szalon", "Koncept · Fodrászszalon"], ["Fagyiliget", "Mintaoldal · Fagyizó"], ["Volt-Tech", "Koncept · Villanyszerelő"], ["Lendület", "Koncept · Edzőterem"], ["Kőkert Étterem", "Mintaoldal · Étterem"], ["Csepp Vízszerelés", "Koncept · Vízszerelő"], ["A te vállalkozásod", "Ingyenes minta 48 órán belül"]];
+this._ry = 0; this._v = 0.12; this._drag = false; this._tgt = null; this._hold = 0; this._fields = [];
+this._h = {
+setRoot: function (el) { if (el) self._root = el; },
+setHx: function (el) { if (el) self._hx = el; },
+setSt: function (el) { if (el) self._st = el; },
+setForm: function (el) { if (el) self._form = el; },
+down: function (e) { self._drag = true; self._moved = 0; self._dt = e.target; self._px = e.clientX; self._v = 0; self._tgt = null; },
+move: function (e) {
+if (!self._drag) return;
+var dx = e.clientX - self._px; self._px = e.clientX; self._moved += Math.abs(dx);
+self._v = dx * 0.3; self._ry += self._v; self.lay();
+},
+up: function (e) {
+var was = self._drag; self._drag = false;
+if (was && e && e.type === 'pointerup' && self._moved < 8 && self._dt && self._dt.closest) {
+var c = self._dt.closest('.hc');
+if (c && self._cards) {
+var i = parseInt(c.getAttribute('data-i'), 10), N = self._cards.length;
+var pm = (((i + self._ry / 40) % N) + N) % N;
+self._tgt = self._ry - (pm - 13) * 40; self._v = 0; self._hold = 240;
+}
+}
+},
+prev: function () { self.step(40); },
+next: function () { self.step(-40); },
+fmove: function (e) {
+var f = self._fields[parseInt(e.currentTarget.getAttribute('data-f'), 10)]; if (!f) return;
+var r = e.currentTarget.getBoundingClientRect(); f.mx = e.clientX - r.left; f.my = e.clientY - r.top;
+},
+fleave: function (e) {
+var f = self._fields[parseInt(e.currentTarget.getAttribute('data-f'), 10)]; if (f) { f.mx = -9999; f.my = -9999; }
+},
+choose: function (e) {
+var k = e.currentTarget.getAttribute('data-pk');
+if (self._form) { var r = self._form.querySelector('input[value="' + k + '"]'); if (r) r.checked = true; }
+},
+setMonth: function () { self.setState({ year: false }); },
+setYear: function () { self.setState({ year: true }); },
+spot: function (e) { var t = e.currentTarget, r = t.getBoundingClientRect(); t.style.setProperty('--mx', (e.clientX - r.left) + 'px'); t.style.setProperty('--my', (e.clientY - r.top) + 'px'); },
+send: function (e) {
+e.preventDefault();
+var form = e.currentTarget, btn = form.querySelector('button[type=submit]');
+btn.disabled = true;
+fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+.then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); self.setState({ sent: 'ok' }); form.querySelectorAll('input, textarea, button').forEach(function (el) { el.disabled = true; }); })
+.catch(function () { btn.disabled = false; self.setState({ sent: 'err' }); });
+}
+};
+return this._h;
+}
+step(d) {
+var base = this._tgt !== null ? this._tgt : Math.round(this._ry / 40) * 40;
+this._tgt = base + d; this._v = 0; this._hold = 240;
+}
+lay() {
+var cs = this._cards; if (!cs) return;
+var N = cs.length, best = -1, bs = -9;
+for (var i = 0; i < N; i++) {
+var pm = (((i + this._ry / 40) % N) + N) % N, k = pm - 13;
+var a = k * 40, f = Math.cos(a * Math.PI / 180);
+var ot = Math.min(1, Math.max(0, (f + 0.05) / 0.6)), o = 0.07 + 0.93 * ot * ot * (3 - 2 * ot);
+cs[i].style.transform = 'translateY(calc(var(--R) * ' + (k * 0.09).toFixed(4) + ')) rotateY(' + a.toFixed(2) + 'deg) translateZ(var(--R))';
+cs[i].style.opacity = o.toFixed(2);
+cs[i].style.pointerEvents = f > 0.35 ? 'auto' : 'none';
+cs[i].style.zIndex = f > 0.35 ? '2' : '1';
+var s = f - Math.abs(k) * 0.12;
+if (s > bs) { bs = s; best = i; }
+}
+var p = best % 10;
+if (best >= 0 && p !== this.state.sel) this.setState({ sel: p });
+}
+segs() {
+var s = [];
+var L = function (a, b, c, d) { s.push([a, b, c, d]); };
+var R = function (a, b, c, d) { L(a, b, c, b); L(c, b, c, d); L(c, d, a, d); L(a, d, a, b); };
+R(0, 0, 1, 1); L(0, 0.09, 1, 0.09);
+L(0.03, 0.045, 0.09, 0.045); L(0.7, 0.045, 0.78, 0.045); L(0.81, 0.045, 0.89, 0.045); R(0.91, 0.025, 0.975, 0.065);
+L(0.07, 0.22, 0.56, 0.22); L(0.07, 0.3, 0.44, 0.3); L(0.07, 0.4, 0.34, 0.4); L(0.07, 0.44, 0.3, 0.44);
+R(0.07, 0.5, 0.22, 0.58); R(0.64, 0.18, 0.93, 0.58); L(0.64, 0.58, 0.78, 0.36); L(0.78, 0.36, 0.86, 0.48); L(0.86, 0.48, 0.93, 0.4);
+R(0.07, 0.68, 0.34, 0.93); R(0.365, 0.68, 0.635, 0.93); R(0.66, 0.68, 0.93, 0.93);
+return s;
+}
+build(f) {
+var r = f.cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+var W = Math.max(1, r.width), H = Math.max(1, r.height);
+f.cv.width = Math.round(W * dpr); f.cv.height = Math.round(H * dpr);
+f.W = W; f.H = H; f.dpr = dpr;
+var pts = [], mk = function (tx, ty) {
+pts.push({ tx: tx, ty: ty, sx: Math.random() * W, sy: Math.random() * H, ph: Math.random() * 6.283, sp: 0.3 + Math.random() * 0.7, d: Math.random() * 0.35, a: pts.length % 9 === 0, ox: 0, oy: 0 });
+};
+if (f.mode === 'morph') {
+var fw = Math.min(W * 0.9, 1240), fh = Math.min(H * 0.8, fw * 0.62), fx = (W - fw) / 2, fy = (H - fh) / 2;
+var segs = this.segs(), total = 0, lens = [];
+for (var i = 0; i < segs.length; i++) { var g = segs[i], l = Math.hypot((g[2] - g[0]) * fw, (g[3] - g[1]) * fh); lens.push(l); total += l; }
+var N = W < 700 ? 480 : 1200;
+for (var i = 0; i < segs.length; i++) {
+var g = segs[i], n = Math.max(2, Math.round(N * lens[i] / total));
+for (var k = 0; k < n; k++) { var t = k / (n - 1); mk(fx + (g[0] + (g[2] - g[0]) * t) * fw, fy + (g[1] + (g[3] - g[1]) * t) * fh); }
+}
+} else {
+var M = W < 700 ? 120 : 300;
+for (var j = 0; j < M; j++) mk(0, 0);
+}
+f.pts = pts;
+}
+draw(f, now) {
+var pts = f.pts; if (!pts) return;
+var ctx = f.cv.getContext('2d'), W = f.W, H = f.H, base = 0;
+if (f.mode === 'morph') {
+var c = ((now - this._t0) % 11000) / 11000;
+if (this._reduce) base = 1; else if (c < 0.12) base = 0; else if (c < 0.42) base = (c - 0.12) / 0.3; else if (c < 0.8) base = 1; else base = 1 - (c - 0.8) / 0.2;
+}
+var acc = this.props.accent || '#9CC8FF', s = this._reduce ? 0 : now / 1000;
+ctx.setTransform(f.dpr, 0, 0, f.dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+for (var i = 0; i < pts.length; i++) {
+var p = pts[i], m = Math.min(1, Math.max(0, base * 1.35 - p.d)); m = m * m * (3 - 2 * m);
+var dx = p.sx + Math.cos(s * p.sp * 0.4 + p.ph) * 46, dy = p.sy + Math.sin(s * p.sp * 0.33 + p.ph * 1.7) * 46;
+var x = dx + (p.tx - dx) * m, y = dy + (p.ty - dy) * m;
+var qx = x - f.mx, qy = y - f.my, q = qx * qx + qy * qy, ax = 0, ay = 0;
+if (q < 19600) { var dd = Math.sqrt(q) || 1, w = (140 - dd) / 140; ax = qx / dd * w * 46; ay = qy / dd * w * 46; }
+p.ox += (ax - p.ox) * 0.12; p.oy += (ay - p.oy) * 0.12; x += p.ox; y += p.oy;
+ctx.globalAlpha = p.a ? 0.5 + 0.4 * m : 0.18 + 0.4 * m;
+ctx.fillStyle = p.a ? acc : '#F4F4F1';
+var z = p.a ? 2.6 : 1.8; ctx.fillRect(x - z / 2, y - z / 2, z, z);
+}
+ctx.globalAlpha = 1;
+}
+componentDidMount() {
+var self = this, root = this._root; if (!root) return;
+var reduce = this._reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+this._t0 = performance.now();
+var els = root.querySelectorAll('.rv');
+var showAll = function () { for (var i = 0; i < els.length; i++) els[i].classList.add('in'); };
+root.classList.add('anim');
+if (!('IntersectionObserver' in window)) showAll();
+else {
+var seen = false;
+this._io = new IntersectionObserver(function (en) {
+seen = true;
+en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); self._io.unobserve(x.target); } });
+}, { threshold: 0.1 });
+for (var i = 0; i < els.length; i++) this._io.observe(els[i]);
+this._safe = setTimeout(function () { if (!seen) showAll(); }, 2500);
+}
+var cvs = root.querySelectorAll('canvas.fx');
+for (var c = 0; c < cvs.length; c++) { var f = { cv: cvs[c], mode: cvs[c].getAttribute('data-mode'), mx: -9999, my: -9999 }; this._fields.push(f); this.build(f); }
+this._cards = this._hx ? this._hx.querySelectorAll('.hc') : null;
+var sws = this._st ? this._st.querySelectorAll('.sw') : [];
+this._ly = window.scrollY;
+var secIds = ['top', 'services', 'process', 'prices', 'gyik', 'contact'], secs = [], dots = root.querySelectorAll('.snav a');
+for (var si = 0; si < secIds.length; si++) { var se = root.querySelector('#' + secIds[si]); if (se) secs.push(se); }
+this._onSec = function () {
+var cur = 0, lim = window.innerHeight * 0.45;
+for (var i = 0; i < secs.length; i++) if (secs[i].getBoundingClientRect().top < lim) cur = i;
+for (var j = 0; j < dots.length; j++) dots[j].classList.toggle('on', j === cur);
+};
+window.addEventListener('scroll', this._onSec, { passive: true });
+this._onSec();
+this._onScroll = function () {
+var y = window.scrollY, d = y - self._ly; self._ly = y;
+if (!reduce && self._tgt === null) self._v += Math.max(-3, Math.min(3, d * 0.03));
+if (self._st && sws.length) {
+var r = self._st.getBoundingClientRect(), vh = window.innerHeight;
+var p = Math.min(1, Math.max(0, (vh * 0.82 - r.top) / (r.height + vh * 0.25)));
+for (var i = 0; i < sws.length; i++) {
+var o = Math.min(1, Math.max(0, p * sws.length * 1.1 - i));
+sws[i].style.opacity = reduce ? '1' : (0.16 + 0.84 * o).toFixed(3);
+}
+}
+};
+window.addEventListener('scroll', this._onScroll, { passive: true });
+this._onResize = function () { for (var i = 0; i < self._fields.length; i++) { self.build(self._fields[i]); if (reduce) self.draw(self._fields[i], performance.now()); } self._onScroll(); };
+window.addEventListener('resize', this._onResize);
+this._onScroll(); this.lay();
+if (reduce) { for (var q = 0; q < this._fields.length; q++) this.draw(this._fields[q], performance.now()); }
+var vis = function (el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; };
+var tick = function (now) {
+if (!reduce) for (var i = 0; i < self._fields.length; i++) if (vis(self._fields[i].cv)) self.draw(self._fields[i], now);
+if (self._hx && vis(self._hx.parentNode) && !self._drag) {
+if (self._tgt !== null) {
+var d = self._tgt - self._ry; self._ry += d * 0.1;
+if (Math.abs(d) < 0.05) { self._ry = self._tgt; self._tgt = null; }
+self.lay();
+} else if (self._hold > 0) { self._hold--; }
+else if (self._hx.querySelector('.hc:hover')) {
+self._v *= 0.93;
+if (Math.abs(self._v) > 0.001) { self._ry += self._v; self.lay(); }
+}
+else {
+var idle = reduce ? 0 : 0.12;
+self._v += (idle - self._v) * 0.04;
+if (Math.abs(self._v) > 0.001) { self._ry += self._v; self.lay(); }
+}
+}
+self._raf = requestAnimationFrame(tick);
+};
+this._raf = requestAnimationFrame(tick);
+if (!reduce && this._cards) {
+var fake = function () {
+var cs = self._cards, cur = self._fh;
+if (cur) { cur.classList.remove('fh'); self._fh = null; }
+var busy = self._drag || (self._hx && self._hx.parentNode.matches(':hover'));
+var r = self._hx ? self._hx.parentNode.getBoundingClientRect() : null;
+if (!busy && r && r.bottom > 0 && r.top < window.innerHeight) {
+var pool = [];
+for (var i = 0; i < cs.length; i++) if (parseFloat(cs[i].style.opacity) > 0.85 && cs[i] !== cur && cs[i].querySelector('img.shot')) pool.push(cs[i]);
+if (pool.length) {
+var c = pool[Math.floor(Math.random() * pool.length)];
+c.classList.add('fh'); self._fh = c;
+self._fht = setTimeout(function () { if (self._fh === c) { c.classList.remove('fh'); self._fh = null; } }, 3600);
+}
+}
+self._fhl = setTimeout(fake, 4200 + Math.random() * 3000);
+};
+this._fhl = setTimeout(fake, 3500);
+}
+}
+componentWillUnmount() {
+if (this._onSec) window.removeEventListener('scroll', this._onSec);
+clearTimeout(this._fhl); clearTimeout(this._fht);
+if (this._io) this._io.disconnect();
+if (this._raf) cancelAnimationFrame(this._raf);
+if (this._safe) clearTimeout(this._safe);
+if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+if (this._onResize) window.removeEventListener('resize', this._onResize);
+}
+renderVals() {
+var h = this.h(), p = this._P[this.state.sel];
+return {
+isMonth: this.state.year ? 'false' : 'true', isYear: this.state.year ? 'true' : 'false', basic: this.state.year ? '4.167' : '5.000', plus: this.state.year ? '10.000' : '12.000', per: '/ hó', bnote: this.state.year ? 'évente egyben: 50.000 Ft' : 'havonta fizetve', pnote: this.state.year ? 'évente egyben: 120.000 Ft' : 'havonta fizetve', setMonth: h.setMonth, setYear: h.setYear, spot: h.spot,
+accent: this.props.accent ?? '#9CC8FF', selName: p[0], selMeta: p[1],
+status: this.state.sent === 'ok' ? 'Megkaptuk! 48 órán belül jelentkezünk.' : this.state.sent === 'err' ? 'Most nem sikerült elküldeni. Hívj minket: +36 20 941 1055, vagy írj: contact@webszovo.hu' : '',
+setRoot: h.setRoot, setHx: h.setHx, setSt: h.setSt, setForm: h.setForm,
+down: h.down, move: h.move, up: h.up, prev: h.prev, next: h.next, fmove: h.fmove, fleave: h.fleave, choose: h.choose, send: h.send
+};
+}
+}
 
-    // ── Mobile nav
-    const navToggle = document.getElementById('navToggle');
-    const navLinks = document.getElementById('navLinks');
-    if (navToggle && navLinks) {
-        navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
-        navLinks.querySelectorAll('a').forEach(a =>
-            a.addEventListener('click', () => navLinks.classList.remove('open'))
-        );
+document.addEventListener('DOMContentLoaded', function () {
+  var c = new Component({ accent: '#9CC8FF' });
+  var v = c.renderVals();
+  document.querySelectorAll('[data-ref]').forEach(function (el) { var f = v[el.getAttribute('data-ref')]; if (f) f(el); });
+  document.querySelectorAll('*').forEach(function (el) {
+    for (var i = 0; i < el.attributes.length; i++) {
+      var a = el.attributes[i];
+      if (a.name.indexOf('data-on-') === 0) { var f = v[a.value]; if (f) el.addEventListener(a.name.slice(8), f); }
     }
-
-    // ── Nav shadow on scroll
-    const navEl = document.querySelector('nav');
-    if (navEl) {
-        window.addEventListener('scroll', () => {
-            navEl.classList.toggle('scrolled', window.scrollY > 20);
-        }, { passive: true });
-    }
-
-    // ── FAQ accordion
-    document.querySelectorAll('.faq-q').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const answer = btn.nextElementSibling;
-            const isOpen = answer.classList.contains('open');
-            document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
-            document.querySelectorAll('.faq-q').forEach(q => q.classList.remove('active'));
-            if (!isOpen) {
-                answer.classList.add('open');
-                btn.classList.add('active');
-            }
-        });
-    });
-
-    // ── Scroll fade-up animations
-    const fadeObserver = new IntersectionObserver((entries) => {
-        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
-
-    // ── Contact form
-    // Sends to Formspree (form action). Without JS the form still posts normally.
-    window.handleFormSubmit = async function (e) {
-        e.preventDefault();
-        const form = e.target;
-        const btn = form.querySelector('.form-submit');
-        const status = form.querySelector('.form-status');
-        const original = btn.innerHTML;
-        const data = new FormData(form); // read before disabling fields
-        btn.disabled = true;
-        btn.textContent = 'Küldés…';
-        status.textContent = '';
-        try {
-            const res = await fetch(form.action, {
-                method: 'POST',
-                body: data,
-                headers: { Accept: 'application/json' }
-            });
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            btn.innerHTML = '✓ Megkaptuk! Hamarosan jelentkezünk.';
-            form.querySelectorAll('input, textarea').forEach(el => el.disabled = true);
-        } catch (err) {
-            btn.disabled = false;
-            btn.innerHTML = original;
-            status.innerHTML = 'Az üzenetet most nem sikerült elküldeni. Kérjük, hívjon minket: <a href="tel:+36209411055">+36 20 941 1055</a>, vagy írjon: <a href="mailto:contact@webszovo.hu">contact@webszovo.hu</a>.';
-        }
-    };
-
-    // ── Portfolio card expand popup (desktop only)
-    if (!window.matchMedia('(hover: none)').matches) {
-        let popupBackdrop = null;
-        let popupSourceCard = null;
-
-        function closeExpandedPopup() {
-            if (!popupBackdrop) return;
-            const el = popupBackdrop;
-            popupBackdrop = null;
-            popupSourceCard = null;
-            el.classList.remove('active');
-            el.querySelector('.portfolio-popup').classList.remove('active');
-            setTimeout(() => el.remove(), 280);
-        }
-
-        function openExpandedPopup(card) {
-            if (popupBackdrop) {
-                if (popupSourceCard === card) return;
-                popupBackdrop.remove();
-                popupBackdrop = null;
-            }
-            popupSourceCard = card;
-
-            const preview = card.querySelector('.portfolio-preview');
-            const href = preview.getAttribute('href');
-
-            const backdrop = document.createElement('div');
-            backdrop.className = 'portfolio-popup-backdrop';
-
-            const popup = document.createElement('div');
-            popup.className = 'portfolio-popup';
-
-            const closeBtn = document.createElement('button');
-            closeBtn.className = 'popup-close';
-            closeBtn.setAttribute('aria-label', 'Bezárás');
-            closeBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
-            closeBtn.addEventListener('click', closeExpandedPopup);
-
-            const browserWrap = document.createElement('div');
-            browserWrap.className = 'popup-browser-wrap';
-
-            const chrome = document.createElement('div');
-            chrome.className = 'browser-chrome';
-            const dots = document.createElement('div');
-            dots.className = 'browser-dots';
-            dots.innerHTML = '<span></span><span></span><span></span>';
-            const addrEl = document.createElement('div');
-            addrEl.className = 'browser-addr';
-            addrEl.textContent = card.querySelector('.browser-addr').textContent.trim();
-            chrome.appendChild(dots);
-            chrome.appendChild(addrEl);
-            browserWrap.appendChild(chrome);
-
-            const iframe = document.createElement('iframe');
-            iframe.className = 'popup-iframe';
-            iframe.src = href;
-            iframe.setAttribute('loading', 'lazy');
-            iframe.setAttribute('title', card.querySelector('.portfolio-meta h3').textContent.trim());
-            browserWrap.appendChild(iframe);
-
-            const meta = document.createElement('div');
-            meta.className = 'popup-meta';
-
-            const metaText = document.createElement('div');
-            metaText.className = 'popup-meta-text';
-
-            const catEl = document.createElement('div');
-            catEl.className = 'portfolio-category';
-            catEl.textContent = card.querySelector('.portfolio-category').textContent.trim();
-
-            const titleEl = document.createElement('h3');
-            titleEl.textContent = card.querySelector('.portfolio-meta h3').textContent.trim();
-
-            metaText.appendChild(catEl);
-            metaText.appendChild(titleEl);
-
-            const ctaEl = document.createElement('a');
-            ctaEl.href = href;
-            ctaEl.target = preview.getAttribute('target') || '_blank';
-            ctaEl.rel = 'noopener';
-            ctaEl.className = 'btn-primary';
-            ctaEl.textContent = 'Megnyitás új lapon →';
-
-            meta.appendChild(metaText);
-            meta.appendChild(ctaEl);
-
-            popup.appendChild(closeBtn);
-            popup.appendChild(browserWrap);
-            popup.appendChild(meta);
-            backdrop.appendChild(popup);
-            document.body.appendChild(backdrop);
-            popupBackdrop = backdrop;
-
-            backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeExpandedPopup(); });
-
-            requestAnimationFrame(() => requestAnimationFrame(() => {
-                backdrop.classList.add('active');
-                popup.classList.add('active');
-            }));
-        }
-
-        document.querySelectorAll('.portfolio-card').forEach(card => {
-            card.addEventListener('click', (e) => {
-                if (e.target.closest('a')) e.preventDefault();
-                openExpandedPopup(card);
-            });
-        });
-
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeExpandedPopup(); });
-    }
-
-    // ════════════════════════════════════════
-    // HERO WEB — full-bleed ambient network
-    // Points are spread across the entire hero
-    // section with a "clearing" in the center so
-    // the text stays readable. After the entrance
-    // draw, individual nodes pulse at random
-    // intervals, briefly glowing their connected
-    // lines — a living network, not a frozen one.
-    // ════════════════════════════════════════
-    const heroWeb = document.querySelector('.hero-web');
-    if (!heroWeb) return;
-
-    const SVG_NS = 'http://www.w3.org/2000/svg';
-    const W = 1600;
-    const H = 900;
-    const CX = W / 2;
-    const CY = H / 2;
-
-    // Center "clearing" — lines that would cross too close to
-    // the text get skipped. Tuned to roughly match text width.
-    const CLEAR_RX = 360;
-    const CLEAR_RY = 200;
-
-    // Build anchor points in rings radiating from center so density
-    // falls off organically toward the edges (no rectangular frame).
-    const points = [];
-    const rings = [
-        { r: 280, count: 8,  jitter: 40 },   // inner ring (sparse, around text)
-        { r: 450, count: 10, jitter: 60 },   // mid ring
-        { r: 640, count: 12, jitter: 80 },   // outer ring
-        { r: 820, count: 10, jitter: 90 },   // far ring (bleeds off-canvas)
-    ];
-
-    rings.forEach((ring, ringIdx) => {
-        const offset = ringIdx * 0.3; // stagger rings so they don't align
-        for (let i = 0; i < ring.count; i++) {
-            const angle = (i / ring.count) * Math.PI * 2 + offset;
-            const jr = ring.r + (Math.random() - 0.5) * ring.jitter;
-            const ja = angle + (Math.random() - 0.5) * 0.15;
-            // squash vertically a bit so the shape matches a wide hero
-            const x = CX + Math.cos(ja) * jr;
-            const y = CY + Math.sin(ja) * jr * 0.65;
-            points.push([x, y]);
-        }
-    });
-
-    // Line validity: skip lines that cross too close to center
-    // (keeps the text area clear) and skip very short or very long ones.
-    function crossesClearing(x1, y1, x2, y2) {
-        // Sample along the line; reject if any sample lands in the ellipse
-        const steps = 10;
-        for (let t = 0; t <= 1; t += 1 / steps) {
-            const x = x1 + (x2 - x1) * t;
-            const y = y1 + (y2 - y1) * t;
-            const dx = (x - CX) / CLEAR_RX;
-            const dy = (y - CY) / CLEAR_RY;
-            if (dx * dx + dy * dy < 1) return true;
-        }
-        return false;
-    }
-
-    const lines = [];
-    for (let i = 0; i < points.length; i++) {
-        for (let j = i + 1; j < points.length; j++) {
-            const dx = points[i][0] - points[j][0];
-            const dy = points[i][1] - points[j][1];
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 220 || dist > 720) continue;
-            if (crossesClearing(points[i][0], points[i][1], points[j][0], points[j][1])) continue;
-            lines.push({ a: i, b: j, dist });
-        }
-    }
-
-    // Shorter lines first for an organic "weaving outward" entrance
-    lines.sort((a, b) => a.dist - b.dist);
-
-    // Map from point index → list of line elements connected to it
-    // (used by the pulse effect to glow a node's own threads).
-    const nodeLines = Array(points.length).fill(0).map(() => []);
-
-    // Append lines
-   // Append lines
-    const lineEls = [];
-    lines.forEach((ln, idx) => {
-        const el = document.createElementNS(SVG_NS, 'line');
-        el.setAttribute('class', 'web-line');
-        el.setAttribute('x1', points[ln.a][0]);
-        el.setAttribute('y1', points[ln.a][1]);
-        el.setAttribute('x2', points[ln.b][0]);
-        el.setAttribute('y2', points[ln.b][1]);
-        const depthOpacity = 1 - (ln.dist - 220) / 700;
-        el.style.setProperty('--rest-opacity', (0.14 + depthOpacity * 0.18).toFixed(3));
-        const len = Math.ceil(ln.dist);
-        el.style.strokeDasharray = len;
-        el.style.strokeDashoffset = len;
-        const delay = 120 + idx * 6;
-        el.style.animation = `webDraw 0.6s cubic-bezier(0.65, 0, 0.35, 1) ${delay}ms forwards`;
-        heroWeb.appendChild(el);
-        lineEls.push(el);
-        nodeLines[ln.a].push(el);
-        nodeLines[ln.b].push(el);
-    });
-
-    // Append dots — skip isolated ones
-    const dotEls = [];
-    points.forEach((p, idx) => {
-        if (nodeLines[idx].length === 0) {
-            dotEls.push(null);
-            return;
-        }
-        const el = document.createElementNS(SVG_NS, 'circle');
-        el.setAttribute('class', 'web-dot');
-        el.setAttribute('cx', p[0]);
-        el.setAttribute('cy', p[1]);
-        el.setAttribute('r', 3);
-        const delay = 50 + idx * 18;
-        el.style.animation = `webDotIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) ${delay}ms forwards`;
-        heroWeb.appendChild(el);
-        dotEls.push(el);
-    });
-
-    const total = 120 + lines.length * 6 + 600;
-
-    setTimeout(() => {
-        heroWeb.classList.add('assembled');
-
-        function pulse() {
-            if (document.hidden) { setTimeout(pulse, 2000); return; }
-            const idx = Math.floor(Math.random() * dotEls.length);
-            const dot = dotEls[idx];
-            if (!dot) { setTimeout(pulse, 100); return; }
-            const connected = nodeLines[idx];
-            dot.classList.add('pulse');
-            connected.forEach(l => l.classList.add('glow'));
-            setTimeout(() => {
-                dot.classList.remove('pulse');
-                connected.forEach(l => l.classList.remove('glow'));
-            }, 900);
-            setTimeout(pulse, 700 + Math.random() * 700);
-        }
-        pulse();
-    }, total);
-})();
+  });
+  c._render();
+  c.componentDidMount();
+});

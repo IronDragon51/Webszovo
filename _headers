@@ -23,3 +23,24 @@
 
 /demo_hezo_copyright.html
   X-Robots-Tag: noindex
+
+# Legal pages still have placeholder data ([adószám], [Formspree postai címe]).
+# Remove these four blocks once every placeholder is filled and the pages are linked.
+/impresszum
+  X-Robots-Tag: noindex
+
+/impresszum.html
+  X-Robots-Tag: noindex
+
+/adatvedelem
+  X-Robots-Tag: noindex
+
+/adatvedelem.html
+  X-Robots-Tag: noindex
+
+# Backup of the previous homepage (v6). Kept on disk, not for search engines.
+/index.old
+  X-Robots-Tag: noindex
+
+/index.old.html
+  X-Robots-Tag: noindex
