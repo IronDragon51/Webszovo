@@ -166,3 +166,68 @@ html{scroll-behavior:auto}
 .cb input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#9CC8FF;cursor:pointer}
 .cb input:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.fq-x,.fq-n{transition:none}}
+/* About block sits under the FAQ in the same band: no band top padding */
+.band>section#rolunk{padding-top:0 !important}
+/* "Részletek" toggle: only used on phones */
+.more{display:none}
+/* ---------- Compact phone layout (desktop unchanged) ---------- */
+@media (max-width:760px){
+/* spacing and headings */
+#top>div:last-child{padding:100px 20px 32px !important;gap:28px !important}
+#top>div:last-child>div:first-child{gap:20px !important}
+.stmt{padding:56px 20px !important}
+.stmt p{font-size:26px !important}
+.band{border-radius:24px 24px 0 0;margin-top:-24px}
+.band>section{padding-top:64px !important}
+#services{padding-left:20px !important;padding-right:20px !important;padding-bottom:56px !important}
+#services>div:first-child{padding:0 0 12px !important}
+#services article{padding:24px 0 !important;gap:12px 16px !important}
+#services article>div:first-child{flex:0 0 auto !important;padding-top:6px !important}
+#services article h3{font-size:32px !important}
+#services article p{font-size:16px !important}
+#process{padding-left:20px !important;padding-right:20px !important;padding-bottom:56px !important;gap:24px !important}
+#process h2,#prices h2,#gyik h2{font-size:36px !important}
+#prices{padding:64px 0 56px !important}
+#prices>div{gap:24px !important}
+#prices>div>div:first-child,#prices>div>div:nth-child(3),#prices .care{margin-left:20px;margin-right:20px}
+#contact>div{padding:72px 20px 64px !important;gap:28px !important}
+#contact h2{font-size:42px !important}
+#contact>div>div:first-child>p:nth-of-type(1){font-size:16px !important}
+#gyik{padding-left:20px !important;padding-right:20px !important;padding-bottom:40px !important;gap:24px !important}
+#rolunk{padding-left:20px !important;padding-right:20px !important;padding-bottom:72px !important}
+#rolunk>div{padding:28px 0 0 !important;gap:12px !important}
+#rolunk>div>div:first-child{flex:0 0 100% !important;padding-top:0 !important}
+#rolunk>div>div:last-child p:first-child{font-size:24px !important}
+.faq{padding:0}
+.faq summary{padding:18px 0;gap:14px}
+.faq h3{font-size:22px}
+.fq-x{width:36px;height:36px}
+/* prices: swipeable tier cards */
+.tiers{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:4px 20px 8px;scrollbar-width:none}
+.tiers::-webkit-scrollbar{display:none}
+.tier{flex:0 0 84%;scroll-snap-align:center;padding:22px !important;gap:14px !important;border-radius:22px !important}
+.tier.hi{transform:none}
+.tier [style*="font-size: clamp(48px"]{font-size:44px !important}
+.care{padding:20px !important;gap:16px !important;border-radius:22px !important}
+.care h3{font-size:28px !important}
+.care>div:last-child{grid-template-columns:1fr 1fr !important;gap:10px !important}
+.care>div:last-child>div{padding:14px !important;gap:6px !important;border-radius:16px !important}
+.care>div:last-child b{font-size:15px !important}
+.care>div:last-child [style*="font-size: 38px"]{font-size:26px !important}
+.care>div:last-child p{font-size:12.5px !important;line-height:1.45}
+.care>div:last-child>div>div:nth-child(2){text-align:left !important;margin-top:0 !important;font-size:12px !important}
+/* process: compact numbered list */
+#process ol{grid-template-columns:1fr !important;gap:0 !important}
+.pcard{display:grid;grid-template-columns:36px 1fr;column-gap:14px;row-gap:4px;padding:16px 0;background:none;border:0;border-top:1px solid rgba(255,255,255,0.14);border-radius:0}
+.pcard .pn{grid-column:1;grid-row:1/span 3;width:36px;height:36px;font-size:20px;align-self:start}
+.pcard h3{grid-column:2;margin:0 !important;font-size:17px !important}
+.pcard .ptag{grid-column:2;justify-self:start;font-size:11px;padding:3px 8px}
+.pcard p{grid-column:2;font-size:14px !important}
+/* details behind a toggle */
+.more{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;font:inherit;font-size:13px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;opacity:.85;cursor:pointer}
+.more::after{content:"+";font-size:15px;line-height:1}
+.more[aria-expanded="true"]::after{content:"−"}
+.more:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.more+ul{display:none}
+.more[aria-expanded="true"]+ul{display:block}
+}

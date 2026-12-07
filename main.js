@@ -266,6 +266,10 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   c._render();
   c.componentDidMount();
+  // Phone "Részletek" toggles (hidden on desktop by CSS)
+  document.querySelectorAll('.more').forEach(function (b) {
+    b.addEventListener('click', function () { b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); });
+  });
   // In-page links: drop the href after load so the browser shows no URL in the
   // bottom-left corner on hover. The HTML keeps the href for no-JS and crawlers.
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
