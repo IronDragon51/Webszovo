@@ -10,7 +10,7 @@ class DCLogic {
 }
 
 class Component extends DCLogic {
-state = { sel: 3, sent: false, year: false };
+state = { sel: 8, sent: false, year: false };
 h() {
 if (this._h) return this._h;
 var self = this;
@@ -76,14 +76,14 @@ for (var i = 0; i < N; i++) {
 var pm = (((i + this._ry / 40) % N) + N) % N, k = pm - 13;
 var a = k * 40, f = Math.cos(a * Math.PI / 180);
 var ot = Math.min(1, Math.max(0, (f + 0.05) / 0.6)), o = 0.07 + 0.93 * ot * ot * (3 - 2 * ot);
-cs[i].style.transform = 'translateY(calc(var(--R) * ' + (k * 0.09).toFixed(4) + ')) rotateY(' + a.toFixed(2) + 'deg) translateZ(var(--R))';
+cs[i].style.transform = 'translateY(calc(var(--R) * ' + (k * 0.09).toFixed(4) + ')) rotateY(' + a.toFixed(2) + 'deg) translateZ(calc(var(--R) * 0.95))';
 cs[i].style.opacity = o.toFixed(2);
 cs[i].style.pointerEvents = f > 0.35 ? 'auto' : 'none';
 cs[i].style.zIndex = f > 0.35 ? '2' : '1';
 var s = f - Math.abs(k) * 0.12;
 if (s > bs) { bs = s; best = i; }
 }
-var p = best % 10;
+var p = best >= 0 ? parseInt(cs[best].getAttribute('data-p'), 10) : this.state.sel;
 if (best >= 0 && p !== this.state.sel) this.setState({ sel: p });
 }
 segs() {
