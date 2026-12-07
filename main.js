@@ -166,11 +166,13 @@ this._cards = this._hx ? this._hx.querySelectorAll('.hc') : null;
 var sws = this._st ? this._st.querySelectorAll('.sw') : [];
 this._ly = window.scrollY;
 var secIds = ['top', 'services', 'process', 'prices', 'contact', 'gyik'], secs = [], dots = root.querySelectorAll('.snav a');
+var cta = root.querySelector('.nav-cta');
 for (var si = 0; si < secIds.length; si++) { var se = root.querySelector('#' + secIds[si]); if (se) secs.push(se); }
 this._onSec = function () {
 var cur = 0, lim = window.innerHeight * 0.45;
 for (var i = 0; i < secs.length; i++) if (secs[i].getBoundingClientRect().top < lim) cur = i;
 for (var j = 0; j < dots.length; j++) dots[j].classList.toggle('on', j === cur);
+if (cta && secs[0]) cta.classList.toggle('live', secs[0].getBoundingClientRect().bottom < window.innerHeight * 0.3);
 };
 window.addEventListener('scroll', this._onSec, { passive: true });
 this._onSec();

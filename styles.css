@@ -140,6 +140,15 @@ a{color:inherit}
 .bob{animation:v8-bob 2.2s ease-in-out infinite}
 @keyframes v8-bob{50%{transform:translateY(8px)}}
 @media (max-width:640px){.navl{display:none}}
+/* Occasional shine on the nav CTA once the hero CTA is out of view */
+.nav-cta{position:relative;overflow:hidden;isolation:isolate}
+.nav-cta::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(156,200,255,.55),transparent);transform:skewX(-20deg);opacity:0;pointer-events:none}
+.nav-cta.live::after{animation:ctaShine 7s ease-in-out 1.5s infinite}
+@keyframes ctaShine{0%{left:-60%;opacity:1}14%{left:130%;opacity:1}15%,100%{left:130%;opacity:0}}
+@media (prefers-reduced-motion:reduce){.nav-cta.live::after{animation:none}}
+.logo-mark{flex:none;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+a:hover>.logo-mark{transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){.logo-mark{transition:none}}
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 .anim .w,.anim .stage,.bob{animation:none}
@@ -161,7 +170,10 @@ html{scroll-behavior:auto}
 @media (max-width:640px){.faq{padding:0 4px}.faq summary{gap:16px}.faq p{padding:0 0 24px 0}}
 /* Adatkezelési hozzájárulás az űrlapon */
 .cb{display:flex;align-items:flex-start;gap:12px;font-size:14px;line-height:1.5;color:#C9C9C4;cursor:pointer}
-.cb input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#9CC8FF;cursor:pointer}
+.cb input{flex:none;appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:1px 0 0;border-radius:6px;border:1.5px solid rgba(255,255,255,.35);background:transparent center/100% no-repeat;cursor:pointer;transition:background-color .2s,border-color .2s}
+.cb:hover input{border-color:var(--ac)}
+.cb input:checked{background-color:var(--ac);border-color:var(--ac);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 7' fill='none' stroke='%23050505' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.cb input:checked + span{color:#E4E4DF}
 .cb input:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.fq-x{transition:none}}
 /* Services: two cards side by side */
@@ -253,4 +265,27 @@ html{scroll-behavior:auto}
 .more:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 .more+ul{display:none}
 .more[aria-expanded="true"]+ul{display:block}
+}
+
+/* Direct contact: phone + email */
+.cdirect{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.cdirect-l{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#A8A8A3}
+.cdirect a,.fcontact a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#F4F4F1;transition:color .3s}
+.cdirect a{font-size:16px;font-weight:400;color:#D6D6D1}
+.cdirect a svg,.fcontact a svg{color:var(--ac);flex:none}
+.cdirect a:hover,.fcontact a:hover{color:var(--ac)}
+.fcontact{display:flex;flex-wrap:wrap;gap:8px 24px}
+.fcontact a{color:#D6D6D1}
+/* Call button in the nav: phones only */
+.nav-call{display:none}
+@media (max-width:640px){
+.nav-call{display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;margin-right:2px;border-radius:50%;border:1px solid rgba(255,255,255,0.2);color:var(--ac);text-decoration:none}
+.cdirect a{font-size:15px}
+}
+/* Narrow phones (~360px): keep logo, call button and CTA on one line */
+@media (max-width:400px){
+header nav{padding-left:14px !important}
+header nav>a:first-child{margin-right:6px !important}
+.nav-call{width:40px;height:40px}
+.nav-cta{padding:10px 14px !important}
 }
