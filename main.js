@@ -266,4 +266,16 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   c._render();
   c.componentDidMount();
+  // In-page links: drop the href after load so the browser shows no URL in the
+  // bottom-left corner on hover. The HTML keeps the href for no-JS and crawlers.
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    a.removeAttribute('href');
+    a.setAttribute('role', 'link');
+    a.setAttribute('tabindex', '0');
+    a.style.cursor = 'pointer';
+    var go = function () { var t = document.getElementById(id); if (t) t.scrollIntoView(); };
+    a.addEventListener('click', go);
+    a.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+  });
 });
