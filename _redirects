@@ -1,0 +1,5 @@
+# Old and short links to the Autószaki site (cover image, scheduled Facebook posts).
+/autoszaki            /demo/autoszaki/  301
+/autoszaki/           /demo/autoszaki/  301
+/active/autoszaki     /demo/autoszaki/  301
+/active/autoszaki/*   /demo/autoszaki/:splat  301
