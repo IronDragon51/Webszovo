@@ -5,3 +5,6 @@ demo/mural/img/festekszoro-4k/
 
 # local MCP client config — never deploy
 .mcp.json
+
+# local-only drafts and source files — never deployed
+_local/
