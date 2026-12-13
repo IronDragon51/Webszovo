@@ -149,8 +149,8 @@ a{color:inherit}
 .nav-cta.live::after{animation:ctaShine 7s ease-in-out 1.5s infinite}
 @keyframes ctaShine{0%{left:-60%;opacity:1}14%{left:130%;opacity:1}15%,100%{left:130%;opacity:0}}
 @media (prefers-reduced-motion:reduce){.nav-cta.live::after{animation:none}}
-.logo-mark{flex:none;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-a:hover>.logo-mark{transform:rotate(45deg)}
+.logo-mark{flex:none;transition:transform .3s ease}
+a:hover>.logo-mark{transform:translateY(-1px)}
 @media (prefers-reduced-motion:reduce){.logo-mark{transition:none}}
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
